@@ -1,0 +1,364 @@
+.page {
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-bg {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+}
+
+.nav,
+.hero,
+.features,
+.install,
+footer {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+}
+
+.nav nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav nav a:hover {
+  color: var(--text);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: #081018;
+  font-weight: 650;
+  background: var(--gradient);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 30px rgba(76, 125, 205, 0.28);
+}
+
+.cta-large {
+  min-height: 52px;
+  padding: 0 22px;
+  font-size: 1.02rem;
+}
+
+.cta:hover {
+  filter: brightness(1.06);
+}
+
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+  padding: 48px 0 88px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--mint);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 5.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+
+.hero h1 span {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 36px 0 0;
+}
+
+.specs div {
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.specs dt {
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.specs dd {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 420px;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(30px);
+}
+
+.orb-mint {
+  width: 180px;
+  height: 180px;
+  top: 20px;
+  left: 10px;
+  background: rgba(190, 216, 131, 0.28);
+}
+
+.orb-blue {
+  width: 220px;
+  height: 220px;
+  right: 0;
+  bottom: 30px;
+  background: rgba(76, 125, 205, 0.3);
+}
+
+.device {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(16, 20, 26, 0.86);
+  box-shadow: var(--shadow);
+}
+
+.device-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.device-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a424c;
+}
+
+.device-bar em {
+  margin-left: auto;
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.72rem;
+  font-style: normal;
+}
+
+.device-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  background:
+    radial-gradient(circle at 70% 20%, rgba(255, 179, 71, 0.12), transparent 28%),
+    linear-gradient(#121820, #0c1015);
+}
+
+.device-screen img {
+  width: min(280px, 70%);
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35));
+  animation: swim 5.5s ease-in-out infinite;
+}
+
+.sand {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 54px;
+  background: linear-gradient(180deg, transparent, rgba(214, 194, 148, 0.18));
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 88px;
+}
+
+.features article {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(16, 20, 26, 0.72);
+}
+
+.features p {
+  margin: 0 0 18px;
+  color: var(--sea);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.features h2,
+.install h2 {
+  margin: 0 0 10px;
+  letter-spacing: -0.04em;
+}
+
+.features span,
+.install li,
+.install-card p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.install {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  padding-bottom: 80px;
+}
+
+.install ol {
+  margin: 18px 0 0;
+  padding-left: 18px;
+}
+
+.install li + li {
+  margin-top: 10px;
+}
+
+.install-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(16, 20, 26, 0.86);
+}
+
+.install-card img {
+  width: 64px;
+  height: 64px;
+}
+
+.install-card p {
+  margin: 4px 0 0;
+}
+
+.install-card .cta {
+  grid-column: 1 / -1;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 22px 0 32px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+}
+
+@keyframes swim {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@media (max-width: 860px) {
+  .nav nav a:not(.cta) {
+    display: none;
+  }
+
+  .hero,
+  .features,
+  .install,
+  .specs {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 20px;
+  }
+
+  .hero-visual {
+    min-height: 0;
+  }
+}
